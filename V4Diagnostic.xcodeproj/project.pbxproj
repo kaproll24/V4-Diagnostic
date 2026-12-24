@@ -1,0 +1,89 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {};
+objectVersion = 56;
+objects = {
+    A00000000000000000000001 = {
+        isa = PBXProject;
+        attributes = { LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; };
+        buildConfigurationList = A00000000000000000000002;
+        compatibilityVersion = "Xcode 14.0";
+        developmentRegion = en;
+        hasScannedForEncodings = 0;
+        knownRegions = (en, Base);
+        mainGroup = A00000000000000000000003;
+        productRefGroup = A00000000000000000000004;
+        projectDirPath = "";
+        projectRoot = "";
+        targets = (A00000000000000000000005);
+    };
+    A00000000000000000000002 = { isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000D, A0000000000000000000000E); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    A00000000000000000000003 = { isa = PBXGroup; children = (A00000000000000000000006, A00000000000000000000004); sourceTree = "<group>"; };
+    A00000000000000000000004 = { isa = PBXGroup; name = Products; children = (A00000000000000000000007); sourceTree = "<group>"; };
+    A00000000000000000000005 = {
+        isa = PBXNativeTarget;
+        name = V4Diagnostic;
+        productName = V4Diagnostic;
+        productReference = A00000000000000000000007;
+        productType = "com.apple.product-type.application";
+        buildConfigurationList = A00000000000000000000008;
+        buildPhases = (A00000000000000000000009, A0000000000000000000000A, A0000000000000000000000B);
+        buildRules = ();
+        dependencies = ();
+    };
+    A00000000000000000000006 = { isa = PBXGroup; path = V4Diagnostic; sourceTree = "<group>"; children = (A0000000000000000000000C); };
+    A00000000000000000000007 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = V4Diagnostic.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    A00000000000000000000008 = { isa = XCConfigurationList; buildConfigurations = (A0000000000000000000000F, A00000000000000000000010); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    A00000000000000000000009 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000011); runOnlyForDeploymentPostprocessing = 0; };
+    A0000000000000000000000A = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    A0000000000000000000000B = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    A0000000000000000000000C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = V4DiagnosticApp.swift; sourceTree = "<group>"; };
+    A0000000000000000000000D = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SWIFT_VERSION = 5.0; }; };
+    A0000000000000000000000E = { isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SWIFT_VERSION = 5.0; }; };
+    A0000000000000000000000F = {
+        isa = XCBuildConfiguration; name = Debug;
+        buildSettings = {
+            CODE_SIGNING_ALLOWED = NO;
+            CODE_SIGNING_REQUIRED = NO;
+            GENERATE_INFOPLIST_FILE = YES;
+            INFOPLIST_KEY_CFBundleDisplayName = "V4 Tanılama";
+            INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+            INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+            INFOPLIST_KEY_UIFileSharingEnabled = YES;
+            INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+            PRODUCT_BUNDLE_IDENTIFIER = org.local.v4diagnostic;
+            PRODUCT_NAME = "$(TARGET_NAME)";
+            MARKETING_VERSION = 4.0;
+            CURRENT_PROJECT_VERSION = 1;
+            TARGETED_DEVICE_FAMILY = 1;
+            SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+            ENABLE_PREVIEWS = NO;
+            LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+        };
+    };
+    A00000000000000000000010 = {
+        isa = XCBuildConfiguration; name = Release;
+        buildSettings = {
+            CODE_SIGNING_ALLOWED = NO;
+            CODE_SIGNING_REQUIRED = NO;
+            GENERATE_INFOPLIST_FILE = YES;
+            INFOPLIST_KEY_CFBundleDisplayName = "V4 Tanılama";
+            INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+            INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+            INFOPLIST_KEY_UIFileSharingEnabled = YES;
+            INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+            PRODUCT_BUNDLE_IDENTIFIER = org.local.v4diagnostic;
+            PRODUCT_NAME = "$(TARGET_NAME)";
+            MARKETING_VERSION = 4.0;
+            CURRENT_PROJECT_VERSION = 1;
+            TARGETED_DEVICE_FAMILY = 1;
+            SWIFT_OPTIMIZATION_LEVEL = "-O";
+            ENABLE_PREVIEWS = NO;
+            LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+        };
+    };
+    A00000000000000000000011 = { isa = PBXBuildFile; fileRef = A0000000000000000000000C; };
+};
+rootObject = A00000000000000000000001;
+}
