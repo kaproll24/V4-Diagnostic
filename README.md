@@ -1,24 +1,22 @@
-# V4.1 Tanılama — iOS 15
+# V4.2 Tanılama — iOS 15+
 
-V4'ün çalışan salt okunur tarama mantığının geliştirilmiş sürümü.
+V4.1'in geliştirilmiş sürümü, aynı bundle ID ve özgün mavi süpürge ikonu.
 
-## Yenilikler
+## Uygulamalar
+- Dosyalar seçicisinden izin verilen uygulama klasörleri bookmark olarak yerel cihazda saklanır. Bir klasörü ilk kez eklemek gerekir; V4.1'de kayıtlar oturumluk olduğundan otomatik taşınamaz.
+- Uygulamalar anahtarı varsayılan olarak açıktır. Kayıtlı bütün uygulamalar kategori seçimine ve hariç tutma listesine göre bir kerede taranır. Anahtarı kapatmak kayıtları veya dosyaları silmez.
+- Hariç tutulacak uygulamalar listesi kalıcıdır. Bir uygulama hariç tutulursa ona ait bütün kayıtlı klasörler tarama dışında kalır.
+- iOS bookmark izni geçersizleşirse log bunu bildirir; ilgili klasörü listeden çıkarıp yeniden seçmek gerekir. Klasörü listeden çıkarmak sadece uygulama içindeki kaydı siler.
+- Yalnızca iOS'un Dosyalar seçicisiyle kullanıcının erişim verdiği alanlar taranır. Korunan üçüncü taraf uygulama alanları otomatik listelenmez. Kullanıcı bir Documents klasörünü önbellek olarak etiketlese bile içeriğin gerçekten önbellek olduğu varsayılmaz.
 
-- Depolama veri birimi göstergesi
-- Önbellek, geçici dosyalar, günlük dosyaları ve diğer seçilen klasörler kategorileri
-- Kullanıcının Dosyalar seçicisi üzerinden erişim verdiği klasörleri isim ve kategori ile ekleme
-- Birden fazla seçili klasörü aynı taramada işleme ve kullanıcı tarafından girilmiş uygulama adına göre özetleme
-- Güncel tarih/saatli TXT raporu, hata ayrıntıları ve paylaşma
-- Mavi zemin üzerinde özgün süpürge uygulama ikonu
+## Temizlik
+- Yeni Kendi önbelleğini temizle düğmesi, sadece V4.2'nin kendi standart Caches ve tmp klasörlerindeki seçili kategorilere ait normal dosyaları önizler. Onay olmadan silme yapmaz. Dosyanın boyutu veya değişiklik tarihi değişmişse atlar. Sembolik bağlantılar ve klasörlerin kendisi silinmez.
+- Kullanıcı tarafından seçilmiş klasörlerden, Documents'tan, başka uygulamaların verilerinden veya sistem alanlarından hiçbir dosya silinmez. Bu nedenle V4.1 raporunda Chrome etiketiyle görülen Documents klasörü temizleme kapsamı değildir.
+- Tarama ve tamamlanan temizlik işlemleri ayrı, güncel tarihli TXT loglar oluşturur. Rapor boyutları mantıksal dosya boyutudur; fiziksel boş alan artışı farklı olabilir.
+- Tamamlanamayan temizlik önizlemeleri silme işlemine dönüşmez.
 
-Uygulamanın kendi Caches/tmp klasörleri taranabilir. Diğer uygulamalar için yalnızca Dosyalar seçicisinden açıkça seçilebilen klasörler taranabilir. Örneğin bir uygulamadan dışa aktardığın cache klasörüne uygulama adı ve kategori vererek ekleyebilirsin. Otomatik olarak yüklü uygulamalar listelenmez ve uygulamaların korumalı özel alanlarına erişilmez. Kategori ve uygulama adları birer kullanıcı etiketi; klasörün gerçekten tümüyle önbellek olduğu iddia edilmez. Seçimler yalnızca açık oturum boyunca saklanır. Listeden çıkarma sadece seçimi kaldırır, dosyaya dokunmaz.
+## Derleme (önceki GitHub reposu)
+ZIP'i çıkart, V4Diagnostic ve V4Diagnostic.xcodeproj klasörlerini repo kökünde güncelle. Önceki uygulama ikonu korunmuştur. .github/workflows/build-ipa.yml dosyasını da güncellersen Actions'ta Build V4.2 Tanilama IPA görünür. Önceki workflow da aynı scheme ve ürünü derleyebilir; yalnızca artifact adı önceki V4/V4.1 adıyla kalır.
+Actions → workflow → Run workflow → main → Run workflow. Başarılı derlemenin Artifacts bölümündeki ZIP'i indir ve IPA'yı çıkar.
 
-Sembolik bağlantıları atlar. Her kök için 100.000 öğe ve en fazla 500 ayrıntılı hata kaydı sınırı vardır. Seçilen klasörlerin aynı veya iç içe standart dosya yolu olup olmadığı kontrol edilir; farklı dosya sağlayıcı takma adları üzerinden aynı içerik yeniden sayılabilir. Ölçüm mantıksal dosya boyutudur, garanti edilen boşaltılabilir alan değildir. Dosya içeriğini okumaz ve hiçbir dosya silmez. TXT raporu kendi Documents alanında oluşturulur.
-
-## Önceki GitHub reposunda güncelleme
-
-ZIP'i aç. İçeriğindeki V4Diagnostic ve V4Diagnostic.xcodeproj klasörlerini repo köküne yükle; mevcut dosyaları güncelle. Yeni Assets.xcassets klasörünün ve içindeki bütün PNG/JSON dosyalarının yüklendiğini kontrol et. README.md ve .github/workflows/build-ipa.yml dosyalarını da güncelleyebilirsin. Web yükleme .github klasörünü atlıyorsa mevcut workflow dosyası da çalışır; sadece artifact adı eski V4 adıyla kalır.
-
-Actions → Build V4.1 Tanilama IPA (veya mevcut Build V4 Tanilama IPA) → Run workflow → main → Run workflow. Başarılı işin Artifacts bölümünden ZIP'i indir ve içindeki IPA'yı çıkar.
-
-Proje önceki V4 ile aynı scheme, ürün ve bundle identifier değerlerini kullanır. Versiyon 4.1, build 2, minimum iOS 15.0. Derleme macos-15 üzerinde arm64 için yapılır; IPA imzasızdır. Meşru bir iOS imzalama/kurulum yolu kullan. Bu ortamda yeni SwiftUI kaynakları Xcode ile derlenememiştir; ilk CI çalıştırması derleme doğrulamasıdır.
+Xcode minimum hedef 15.0, arm64; paket imzasızdır. Yeni Swift kodu bu ortamda Xcode ile derlenmemiş veya cihazda denenmemiştir. İlk CI çalıştırması ve iPhone üzerinde küçük bir pilot tarama/temizlik doğrulaması gereklidir.
