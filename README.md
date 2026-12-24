@@ -1,13 +1,24 @@
-# V4 Tanılama — iOS 15
+# V4.1 Tanılama — iOS 15
 
-Bağımsız, yeni bundle ID'li, salt okunur depolama tanılama projesi. Orijinal iCleaner binary'sini veya ayrıcalıklı yardımcı kodu içermez. Uygulamanın kendi Caches/tmp klasörlerini veya iOS Dosyalar seçicisiyle erişimine izin verilen bir klasörü tarar. Diğer uygulamaların korumalı özel alanlarını taramaz.
+V4'ün çalışan salt okunur tarama mantığının geliştirilmiş sürümü.
 
-Her çalıştırmada iPhone'un yerel tarih/saatini, dosya ve klasör sayısını, mantıksal dosya boyutunu, hataların domain/kod/açıklamasını ve taramanın tamamlanıp tamamlanmadığını kendi Documents klasörüne benzersiz bir TXT raporu olarak kaydeder. Log paylaşılabilir. Dosya içeriğini okumaz veya dosya silmez. Sembolik bağlantıları atlar. Her kök için 100.000 öğede sınırlama ve ilk 500 hatanın ayrıntısını kaydeder. Mantıksal boyut, garanti edilen geri kazanılabilir alan değildir.
+## Yenilikler
 
-## Windows'tan GitHub Actions ile IPA
-1. ZIP'i açın ve içindeki tüm dosyaları (gizli .github dizini dahil) yeni bir GitHub reposunun köküne aktarın. Bu klasörü dışarıdan iç içe aktarmayın. Özellikle .github/workflows/build-ipa.yml repo köküne göre bu konumda olmalı.
-2. Actions sekmesinden **Build V4 Tanilama IPA** → **Run workflow** seçin.
-3. İşlem başarılı olduktan sonra çalıştırmanın Artifacts bölümünden **V4-Diagnostic-iOS15** zip'ini indirin; içindeki .ipa, Xcode tarafından imzasız üretilen arm64 pakettir.
-4. Meşru bir iOS imzalama/kurulum yolu kullanın. Bu ortamda ne Xcode derlemesi ne cihazda kurulum doğrulanmıştır. Önce derleme sonucunu kontrol edin.
+- Depolama veri birimi göstergesi
+- Önbellek, geçici dosyalar, günlük dosyaları ve diğer seçilen klasörler kategorileri
+- Kullanıcının Dosyalar seçicisi üzerinden erişim verdiği klasörleri isim ve kategori ile ekleme
+- Birden fazla seçili klasörü aynı taramada işleme ve kullanıcı tarafından girilmiş uygulama adına göre özetleme
+- Güncel tarih/saatli TXT raporu, hata ayrıntıları ve paylaşma
+- Mavi zemin üzerinde özgün süpürge uygulama ikonu
 
-macos-15 runner kullanılır. Private repo kullanımı ücretli kota tüketebilir; workflow otomatik değil, elle başlatılır.
+Uygulamanın kendi Caches/tmp klasörleri taranabilir. Diğer uygulamalar için yalnızca Dosyalar seçicisinden açıkça seçilebilen klasörler taranabilir. Örneğin bir uygulamadan dışa aktardığın cache klasörüne uygulama adı ve kategori vererek ekleyebilirsin. Otomatik olarak yüklü uygulamalar listelenmez ve uygulamaların korumalı özel alanlarına erişilmez. Kategori ve uygulama adları birer kullanıcı etiketi; klasörün gerçekten tümüyle önbellek olduğu iddia edilmez. Seçimler yalnızca açık oturum boyunca saklanır. Listeden çıkarma sadece seçimi kaldırır, dosyaya dokunmaz.
+
+Sembolik bağlantıları atlar. Her kök için 100.000 öğe ve en fazla 500 ayrıntılı hata kaydı sınırı vardır. Seçilen klasörlerin aynı veya iç içe standart dosya yolu olup olmadığı kontrol edilir; farklı dosya sağlayıcı takma adları üzerinden aynı içerik yeniden sayılabilir. Ölçüm mantıksal dosya boyutudur, garanti edilen boşaltılabilir alan değildir. Dosya içeriğini okumaz ve hiçbir dosya silmez. TXT raporu kendi Documents alanında oluşturulur.
+
+## Önceki GitHub reposunda güncelleme
+
+ZIP'i aç. İçeriğindeki V4Diagnostic ve V4Diagnostic.xcodeproj klasörlerini repo köküne yükle; mevcut dosyaları güncelle. Yeni Assets.xcassets klasörünün ve içindeki bütün PNG/JSON dosyalarının yüklendiğini kontrol et. README.md ve .github/workflows/build-ipa.yml dosyalarını da güncelleyebilirsin. Web yükleme .github klasörünü atlıyorsa mevcut workflow dosyası da çalışır; sadece artifact adı eski V4 adıyla kalır.
+
+Actions → Build V4.1 Tanilama IPA (veya mevcut Build V4 Tanilama IPA) → Run workflow → main → Run workflow. Başarılı işin Artifacts bölümünden ZIP'i indir ve içindeki IPA'yı çıkar.
+
+Proje önceki V4 ile aynı scheme, ürün ve bundle identifier değerlerini kullanır. Versiyon 4.1, build 2, minimum iOS 15.0. Derleme macos-15 üzerinde arm64 için yapılır; IPA imzasızdır. Meşru bir iOS imzalama/kurulum yolu kullan. Bu ortamda yeni SwiftUI kaynakları Xcode ile derlenememiştir; ilk CI çalıştırması derleme doğrulamasıdır.
